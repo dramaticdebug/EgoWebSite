@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { allPosts } from "contentlayer/generated";
+import { allPosts } from "@/data/posts";
 import { compareDesc, format, parseISO } from "date-fns";
 import Link from "next/link";
 

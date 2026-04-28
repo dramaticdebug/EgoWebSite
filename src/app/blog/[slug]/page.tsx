@@ -1,9 +1,8 @@
 "use client";
 import { use } from 'react'
-import { allPosts } from 'contentlayer/generated'
+import { allPosts } from '@/data/posts'
 import { format, parseISO } from 'date-fns'
 import { notFound } from 'next/navigation'
-import { useMDXComponent } from 'next-contentlayer/hooks'
 
 interface PostPageProps {
   params: Promise<{
@@ -32,13 +31,10 @@ export default function PostPage({ params }: PostPageProps) {
       </div>
       
       <div className="prose prose-invert prose-indigo max-w-none">
-        <Mdx code={post.body.code} />
+        <div className="text-slate-300 leading-relaxed space-y-6">
+          {post.content}
+        </div>
       </div>
     </article>
   )
-}
-
-function Mdx({ code }: { code: string }) {
-  const Component = useMDXComponent(code)
-  return <Component />
 }
